@@ -230,6 +230,33 @@ document.addEventListener('keydown', (e) => {
 });
 
 
+/* ===== MUSIC PLAYER TOGGLE ===== */
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+
+function setMusicButtonState(isPlaying) {
+    musicToggle.textContent = isPlaying ? 'On' : 'Off';
+    musicToggle.setAttribute('aria-pressed', String(isPlaying));
+    musicToggle.classList.toggle('is-on', isPlaying);
+    musicToggle.classList.toggle('is-off', !isPlaying);
+}
+
+if (musicToggle && bgMusic) {
+    // Reflect the real state (browsers often block autoplay, so don't assume "On")
+    setMusicButtonState(!bgMusic.paused);
+
+    musicToggle.addEventListener('click', () => {
+        if (bgMusic.paused) {
+            bgMusic.play().catch(() => setMusicButtonState(false));
+        } else {
+            bgMusic.pause();
+        }
+    });
+
+    bgMusic.addEventListener('play', () => setMusicButtonState(true));
+    bgMusic.addEventListener('pause', () => setMusicButtonState(false));
+}
+
 /* ===== SHOW MORE GALLERY ===== */
 const showMoreBtn = document.getElementById('showMoreBtn');
 const moreGallery = document.getElementById('moreGallery');

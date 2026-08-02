@@ -375,6 +375,82 @@ section, header {
 /* ensure nav-logo pointer-events none */
 .nav-logo { pointer-events: none; }
 
+/* ===================== MUSIC PLAYER ===================== */
+.music-player {
+    position: fixed;
+    top: 100px;
+    left: 24px;
+    z-index: 500;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: rgba(0,0,0,0.45);
+    border: 1px solid #1f1f1f;
+    border-radius: 14px;
+    padding: 14px 18px;
+    backdrop-filter: blur(4px);
+}
+
+.music-label {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #eaeaea;
+}
+
+.music-toggle {
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid #1f1f1f;
+    background: rgba(20, 20, 20, 0.6);
+    color: #ffffff;
+    font-family: "Manrope", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.music-toggle:hover {
+    transform: translateY(-2px);
+    background: rgba(28, 28, 28, 0.75);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.45);
+}
+
+.music-toggle:focus-visible {
+    outline: 2px solid rgba(0,255,98,0.6);
+    outline-offset: 3px;
+}
+
+.music-toggle.is-on {
+    color: #00ff62;
+    border-color: rgba(0,255,98,0.4);
+    text-shadow: 0 0 6px rgba(0,255,98,0.6);
+}
+
+.music-toggle.is-off {
+    color: #ff5c5c;
+    border-color: rgba(255,92,92,0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-toggle {
+        transition: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .music-player {
+        top: 76px;
+        left: 12px;
+        padding: 10px 14px;
+        gap: 8px;
+    }
+    .music-label { font-size: 0.9rem; }
+    .music-toggle { padding: 6px 12px; font-size: 0.85rem; }
+}
+
 /* ===================== VOUCHES SIDEBAR ===================== */
 .vouches-panel {
     position: fixed;
